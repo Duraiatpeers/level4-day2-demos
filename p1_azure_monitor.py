@@ -145,10 +145,10 @@ def main():
     print("  Sending 12 requests: 10 normal, 1 slow (throttled), 1 degraded (empty retrieval)")
     print("=" * 78 + "\n")
 
-    for i in range(12):
+    for i in range(10):
         q = QUESTIONS[i % len(QUESTIONS)]
-        slow = (i == 4)
-        fail = (i == 9)
+        slow = (i == 2)
+        fail = (i == 3)
         answer(q, force_slow=slow, force_fail=fail)
         flag = " <- slow (429 + retry)" if slow else (" <- degraded (no chunks)" if fail else "")
         print(f"  {i+1:>2}. {q[:48]:<50}{flag}")
